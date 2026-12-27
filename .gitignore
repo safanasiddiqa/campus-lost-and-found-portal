@@ -1,0 +1,9 @@
+
+venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+lost_found.db
+hide_contact.py
+static/uploads/*

@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Edit Your Report</h1>
+        <p>Update the item details</p>
+    </header>
+
+    <main class="form-container">
+
+        <form method="POST">
+
+            <label>Item Name</label>
+            <input type="text" name="item_name" value="{{ item['item_name'] }}" required>
+
+            <label>Category</label>
+            <select name="category" required>
+                {% for category in ['Electronics', 'Books', 'Stationery', 'Clothing', 'Accessories', 'Other'] %}
+                    <option value="{{ category }}" {% if item['category'] == category %}selected{% endif %}>
+                        {{ category }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Report Type</label>
+            <select name="item_type" required>
+                <option value="Lost" {% if item['item_type'] == 'Lost' %}selected{% endif %}>Lost</option>
+                <option value="Found" {% if item['item_type'] == 'Found' %}selected{% endif %}>Found</option>
+            </select>
+
+            <label>Description</label>
+            <textarea name="description">{{ item['description'] }}</textarea>
+
+            <label>Location</label>
+            <input type="text" name="location" value="{{ item['location'] }}" required>
+
+            <label>Date</label>
+            <input type="date" name="date" value="{{ item['date'] }}" required>
+
+            <label>Contact Details</label>
+            <input type="text" name="contact" value="{{ item['contact'] }}" required>
+
+            <button type="submit">Update Report</button>
+
+        </form>
+
+        <a href="{{ url_for('home') }}">Back to Home</a>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Report an Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Report a Lost or Found Item</h1>
+        <p>Provide the details below</p>
+    </header>
+
+    <main class="form-container">
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <label>Item Name</label>
+            <input type="text" name="item_name" placeholder="Enter item name" required>
+
+            <label>Category</label>
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option>Electronics</option>
+                <option>Books</option>
+                <option>Stationery</option>
+                <option>Clothing</option>
+                <option>Accessories</option>
+                <option>Other</option>
+            </select>
+
+            <label>Report Type</label>
+            <select name="item_type" required>
+                <option value="">Select Type</option>
+                <option value="Lost">Lost</option>
+                <option value="Found">Found</option>
+            </select>
+
+            <label>Description</label>
+            <textarea name="description" placeholder="Describe the item"></textarea>
+
+            <label>Location</label>
+            <input type="text" name="location" placeholder="Where was it lost or found?" required>
+
+            <label>Date</label>
+            <input type="date" name="date" required>
+
+            <label>Contact Details</label>
+            <input type="text" name="contact" placeholder="Enter email or phone number" required>
+            <label for="image">Upload Item Photo (Optional)</label>
+<input
+    type="file"
+    id="image"
+    name="image"
+    accept="image/png, image/jpeg, image/gif, image/webp"
+>
+
+            <button type="submit">Submit Report</button>
+
+        </form>
+
+        <a href="{{ url_for('home') }}" class="back-link">Back to Home</a>
+
+    </main>
+
+</body>
+</html>
